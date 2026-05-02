@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DAs1UGHr.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`LazyPage1`});export{n as default};
