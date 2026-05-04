@@ -23,3 +23,12 @@ export interface ProductCardHOCProps {
    Image : ( Props: ProductImageProps) => React.ReactElement
    Buttons:( Props: ProductButtonsProps ) => React.ReactElement
 }
+
+export interface onChangeArgs {
+   product: Product;
+   count : number
+}
+
+export interface ProductInCart extends Product {
+    count : number 
+}

@@ -2,7 +2,7 @@
 import { useProduct } from '../hooks/useProduct'
 import { createContext } from 'react'
 import styles from '../styles/styles.module.css'
-import { Product, ProductContextProp } from '../interfaces/interfaces'
+import { Product, ProductContextProp, onChangeArgs } from '../interfaces/interfaces';
 
 
 
@@ -14,14 +14,16 @@ export interface Props {
   children?: React.ReactElement | React.ReactElement[],
   className?: string
   style?: React.CSSProperties
+  onChange?: (args : onChangeArgs)=> void;
+  value?: number
 
 }
 
 
 
-export const ProductCard = ({ product ,children , className, style }:Props) => {
+export const ProductCard = ({ product ,children , className, style , onChange , value }:Props) => {
 
-  const {counter,increaseBy} = useProduct()
+  const {counter,increaseBy} = useProduct({ onChange , product , value})
 
   return (
     <Provider value={{

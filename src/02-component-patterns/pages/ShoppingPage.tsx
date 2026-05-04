@@ -1,16 +1,14 @@
 import { ProductCard, ProductButtons, ProductImage, ProductTitle } from '../componets';
+import { products } from '../data/products';
+import { useShoppingCart } from '../hooks/useShoppingCart';
 import '../styles/custom-styles.css'
-
-
-const product = {
-    id: '1',
-    title: 'Coffe Mug - Card',
-    img: "./coffee-mug.png"
-}
 
 
 
 export const ShoppingPage = () => {
+
+  const { onProductCountChange, shoppingCart } = useShoppingCart()
+    
   return (
     <div>
         <h1>ShoppingPage</h1>
@@ -20,45 +18,82 @@ export const ShoppingPage = () => {
           flexDirection: 'row',
           flexWrap:'wrap'
       }}>
-          <ProductCard 
-              product={product}
-              className="bg-dark text-white"
-            >
-              <ProductCard.Image className="custom-image"/>
-              <ProductCard.Title className="text-white text-bold custom-buttons"/>
-              <ProductCard.Buttons className='custom-buttons'/>
-          </ProductCard>
 
-           <ProductCard 
-              product={product}
+        {
+            products.map( ( product ) => (
+
+              <ProductCard 
+                  product={product}
+                  className="bg-dark text-white"
+                  key={product.id}
+                  onChange = { onProductCountChange }
+                  value = {shoppingCart[product.id]?.count || 0}
+                >
+                  <ProductImage className="custom-image" style={{
+                    boxShadow: '10px 10px 10px rgba(0,0,0,0.4)'
+                  }}/>
+                  <ProductTitle className="text-white text-bold custom-buttons"/>
+                  <ProductButtons className="custom-buttons"/>
+              </ProductCard>
+
+            ))
+        }
+
+      </div>
+
+        <div className='shopping-cart'>
+          {
+            Object.entries(shoppingCart).map(([key,product]) => (
+              
+              <ProductCard 
+                key={key}
+                product={product}
+                className="bg-dark text-white"
+                style={{width: '100px'}}
+                value={product.count}
+                onChange = { onProductCountChange }
+
+                >
+                <h1>{key}</h1>
+                <ProductImage className="custom-image" style={{
+                    boxShadow: '10px 10px 10px rgba(0,0,0,0.4)'
+                }}/>
+                <ProductButtons 
+                  className="custom-buttons"
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'center'
+                  }}
+              />
+              </ProductCard>
+
+            ))
+
+          }
+
+
+             {/* <ProductCard 
+              product={product1}
               className="bg-dark text-white"
+              style={{width: '100px'}}
             >
               <ProductImage className="custom-image" style={{
                  boxShadow: '10px 10px 10px rgba(0,0,0,0.4)'
               }}/>
-              <ProductTitle className="text-white text-bold custom-buttons"/>
-              <ProductButtons className="custom-buttons"/>
-          </ProductCard>
+              <ProductButtons 
+                className="custom-buttons"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'center'
+                }}
+              
+              />
+             </ProductCard> */}
+        </div>
 
-           <ProductCard 
-              product={product}
-              style={{
-                backgroundColor: '#70d1f8'
-              }}>
-              <ProductImage style={{
-                 boxShadow: '10px 10px 10px rgba(0,0,0,0.4)'
-              }}
-               />
-              <ProductTitle style={{
-                fontWeight: 'bold'
-              }} />
-              <ProductButtons style={{
-                display: 'flex',
-                justifyContent: 'end'
-              }}/>
-          </ProductCard>
-
-      </div>
+        <div>
+          <code>{JSON.stringify(shoppingCart,null,5)}</code>
+        </div>
     </div>
   )
 }
