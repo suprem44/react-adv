@@ -14,6 +14,7 @@ export interface Product {
 export interface ProductContextProp  {
    counter : number;  
    increaseBy : (value: number) => void;
+   maxCount?: number;
    product: Product;
 }
 
@@ -31,4 +32,20 @@ export interface onChangeArgs {
 
 export interface ProductInCart extends Product {
     count : number 
+}
+
+export interface InitialValues {
+   count?: number;
+   maxCount?:number;
+}
+
+export interface ProductCardHandlers {
+   counter : number;
+   isMaxCountReached: boolean;
+   maxCount?: number;
+   product: Product;
+
+   increaseBy: (value : number) => void;
+   reset: () => void;
+
 }

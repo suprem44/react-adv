@@ -2,7 +2,7 @@
 import { useProduct } from '../hooks/useProduct'
 import { createContext } from 'react'
 import styles from '../styles/styles.module.css'
-import { Product, ProductContextProp, onChangeArgs } from '../interfaces/interfaces';
+import { InitialValues, Product, ProductCardHandlers, ProductContextProp, onChangeArgs } from '../interfaces/interfaces';
 
 
 
@@ -11,30 +11,41 @@ const { Provider } = ProductContext;
 
 export interface Props {
   product: Product
-  children?: React.ReactElement | React.ReactElement[],
+  children?: (args:ProductCardHandlers)=> React.ReactElement,
+  //children?: React.ReactElement | React.ReactElement[],
   className?: string
   style?: React.CSSProperties
   onChange?: (args : onChangeArgs)=> void;
-  value?: number
+  value?: number;
+  initialValues?: InitialValues;
 
 }
 
 
 
-export const ProductCard = ({ product ,children , className, style , onChange , value }:Props) => {
+export const ProductCard = ({ product ,children , className, style , onChange , value, initialValues }:Props) => {
 
-  const {counter,increaseBy} = useProduct({ onChange , product , value})
+  const {counter,increaseBy,maxCount,isMaxCountReaced,reset} = useProduct({ onChange , product , value, initialValues })
 
   return (
     <Provider value={{
       counter,
       increaseBy,
-      product
+      product,
+      maxCount
     }}>
          <div className={ `${ styles.productCard } ${ className }` }
               style={style}
          >
-          { children }
+          { children?.({
+            counter: counter,
+            isMaxCountReached: isMaxCountReaced,
+            maxCount: initialValues?.maxCount,
+            product: product,
+            increaseBy,
+            reset
+          }) }
+          {/* { children('Hola Mundo') } */}
         </div>
     </Provider>
 
