@@ -1,5 +1,8 @@
-export { RegisterPage } from './RegisterPage'
-export { FormikYupPage } from './FormikYupPage'
 export { FormikBasicPage } from './FormikBasicPage'
-export { FormikYupComponents } from './FormikYupComponets'
 export { FormikYupAbstract } from './FormikYupAbstract'
+export { FormikYupComponents } from './FormikYupComponets'
+export { FormikYupPage } from './FormikYupPage'
+export { RegisterFormikPage } from './RegisterFormikPage'
+export { RegisterPage } from './RegisterPage'
+export { DynamicForm } from './DynamicForm'
+
